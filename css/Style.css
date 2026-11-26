@@ -967,22 +967,58 @@ html[data-theme="dark"] .tp-seasons li:not(.win) span { color: var(--txt-mute); 
   .tp-wrap { padding-top: 80px; }
 }
 
-/* ===== Bendera Indonesia di atas (hanya penanda bahasa, tidak bisa ditekan) ===== */
+/* ===== Badge bahasa ID (senada navbar & label tim; hanya penanda, tidak bisa ditekan) ===== */
 .lang-flag {
   position: fixed;
-  top: calc(16px + 8px + env(safe-area-inset-top, 0px));
+  top: calc(16px + 6px + env(safe-area-inset-top, 0px));
   right: calc(max(16px, calc((100% - 1100px) / 2), env(safe-area-inset-right, 0px)) + 54px);
   z-index: 1001;
-  width: 28px; height: 28px;
-  border-radius: 50%;
-  background: linear-gradient(#e70011 50%, #fff 50%);
-  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.9), 0 3px 10px rgba(0, 0, 0, 0.25);
+  box-sizing: border-box;
+  display: flex; align-items: center; gap: 8px;
+  height: 32px;
+  padding: 0 5px 0 13px;
+  border-radius: 999px;
+  border: 0;
+  background: linear-gradient(180deg, #7a0000, var(--maroon-deep) 60%, #4a0000);
+  box-shadow:
+    inset 0 -3px 0 var(--red),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 4px 12px rgba(60, 0, 0, 0.3);
   pointer-events: none;
   user-select: none;
 }
-html[data-theme="dark"] .lang-flag { box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.25), 0 3px 10px rgba(0, 0, 0, 0.5); }
+/* tulisan "ID" */
+.lang-flag::before {
+  content: "ID";
+  font-family: var(--label);
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1;
+  letter-spacing: 0.12em;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+/* lingkaran bendera: merah atas, putih bawah */
+.lang-flag::after {
+  content: "";
+  width: 20px; height: 20px;
+  margin-bottom: 2px;               /* sejajar di atas garis merah */
+  border-radius: 50%;
+  background: linear-gradient(#e70011 50%, #fff 50%);
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.85), 0 2px 4px rgba(0, 0, 0, 0.35);
+}
+html[data-theme="dark"] .lang-flag {
+  box-shadow:
+    inset 0 -3px 0 var(--red),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    0 0 0 1px rgba(255, 255, 255, 0.15),
+    0 4px 12px rgba(0, 0, 0, 0.5);
+}
 @media (max-width: 600px) {
-  .lang-flag { top: calc(16px + 6px + env(safe-area-inset-top, 0px)); right: calc(max(16px, env(safe-area-inset-right, 0px)) + 48px); width: 26px; height: 26px; }
+  .lang-flag { top: calc(16px + 5px + env(safe-area-inset-top, 0px)); right: calc(max(16px, env(safe-area-inset-right, 0px)) + 48px); height: 28px; padding: 0 4px 0 11px; gap: 6px; }
+  .lang-flag::before { font-size: 12px; }
+  .lang-flag::after { width: 17px; height: 17px; }
 }
 
 /* =====================================================================
@@ -1164,3 +1200,98 @@ html.tm-open .scroll-neon { opacity: 0; }
 }
 html[data-theme="dark"] .scroll-neon { background: rgba(255, 42, 42, 0.18); }
 @media (prefers-reduced-motion: reduce) { .scroll-neon { transition: none; } }
+
+
+/* ===== Pindah region (ID <-> PH): badge bendera jadi tombol ===== */
+button.lang-flag {
+  pointer-events: auto; cursor: pointer; font: inherit; color: inherit;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+button.lang-flag:hover { transform: translateY(-1px) scale(1.05); filter: brightness(1.12); }
+button.lang-flag:active { transform: scale(0.94); }
+button.lang-flag:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+/* region PH: tulisan "PH" + bendera Filipina (biru atas, merah bawah, segitiga putih di kiri) */
+.lang-flag[data-region="ph"]::before { content: "PH"; }
+.lang-flag[data-region="ph"]::after {
+  background:
+    linear-gradient(to top right, #fff 50%, transparent 50%) left top / 55% 50% no-repeat,
+    linear-gradient(to bottom right, #fff 50%, transparent 50%) left bottom / 55% 50% no-repeat,
+    linear-gradient(#0038a8 50%, #ce1126 50%);
+}
+/* region MY: tulisan "MY" + bendera Malaysia (garis merah-putih, kotak biru di kiri atas) */
+.lang-flag[data-region="my"]::before { content: "MY"; }
+.lang-flag[data-region="my"]::after,
+.rm-opt[data-region="my"] .rm-flag {
+  background:
+    linear-gradient(#010066, #010066) left top / 52% 54% no-repeat,
+    repeating-linear-gradient(#cc0001 0 14.28%, #fff 14.28% 28.56%);
+}
+/* di region PH / MY, pilihan MDL tidak tersedia */
+.lg-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* Logo putih (Bigetron Academy) di latar sketsa: digelapkan di mode terang agar tetap terbaca */
+html:not([data-theme="dark"]) .bg-logos img.logo-white { filter: invert(1) brightness(0.35) saturate(1.2) drop-shadow(0 0 2px rgba(0, 0, 0, 0.35)); }
+
+
+/* ===== Menu pilih region (dibuka dari badge bendera di kanan atas) ===== */
+.lang-flag .lf-caret { order: 2; margin: 0 -1px 0 -2px; font-size: 16px; line-height: 1; color: #fff; transition: transform 0.25s ease; }
+.lang-flag[aria-expanded="true"] .lf-caret { transform: rotate(180deg); }
+.lang-flag { padding-right: 8px; }
+
+.region-menu {
+  position: fixed;
+  top: calc(16px + 6px + 32px + 10px + env(safe-area-inset-top, 0px));
+  right: calc(max(16px, calc((100% - 1100px) / 2), env(safe-area-inset-right, 0px)) + 54px);
+  z-index: 1002;
+  width: 232px;
+  padding: 8px;
+  border-radius: 14px;
+  background: #fff;
+  color: #222;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(0, 0, 0, 0.07);
+  transform-origin: 90% 0;
+  animation: rm-in 0.22s cubic-bezier(0.3, 1.4, 0.5, 1) backwards;
+}
+.region-menu[hidden] { display: none; }
+.region-menu ul { list-style: none; display: grid; gap: 4px; }
+.rm-title {
+  padding: 6px 10px 8px;
+  font-family: var(--label); font-weight: 700; font-size: 0.7rem;
+  letter-spacing: 0.2em; text-transform: uppercase; color: #777;
+}
+.rm-opt {
+  display: flex; align-items: center; gap: 12px; width: 100%;
+  padding: 9px 10px; border: 0; border-radius: 10px; cursor: pointer;
+  background: none; color: inherit; font: inherit; text-align: left;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+.rm-opt:hover, .rm-opt:focus-visible { background: rgba(100, 0, 0, 0.07); }
+.rm-opt:focus-visible { outline: 2px solid var(--maroon); outline-offset: -2px; }
+.rm-opt:active { transform: scale(0.97); }
+.rm-opt[aria-selected="true"] { background: linear-gradient(180deg, #7a0000, var(--maroon-deep) 60%, #4a0000); color: #fff; box-shadow: inset 0 -3px 0 var(--red); }
+.rm-flag {
+  flex: none; width: 26px; height: 26px; border-radius: 50%;
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.85), 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+.rm-opt[data-region="id"] .rm-flag { background: linear-gradient(#e70011 50%, #fff 50%); }
+.rm-opt[data-region="ph"] .rm-flag {
+  background:
+    linear-gradient(to top right, #fff 50%, transparent 50%) left top / 55% 50% no-repeat,
+    linear-gradient(to bottom right, #fff 50%, transparent 50%) left bottom / 55% 50% no-repeat,
+    linear-gradient(#0038a8 50%, #ce1126 50%);
+}
+.rm-text { flex: 1; min-width: 0; }
+.rm-text b { display: block; font-family: var(--label); font-weight: 700; font-size: 0.95rem; letter-spacing: 0.04em; }
+.rm-text small { display: block; margin-top: 1px; font-size: 0.74rem; opacity: 0.7; }
+.rm-check { font-size: 20px; opacity: 0; transform: scale(0.4); transition: opacity 0.2s ease, transform 0.3s cubic-bezier(0.3, 1.6, 0.5, 1); }
+.rm-opt[aria-selected="true"] .rm-check { opacity: 1; transform: none; }
+html[data-theme="dark"] .region-menu { background: #23232e; color: #f3f3f6; box-shadow: 0 14px 34px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.12); }
+html[data-theme="dark"] .rm-title { color: #a2a2b0; }
+html[data-theme="dark"] .rm-opt:hover, html[data-theme="dark"] .rm-opt:focus-visible { background: rgba(255, 255, 255, 0.1); }
+html[data-theme="dark"] .rm-opt:focus-visible { outline-color: #fff; }
+@keyframes rm-in { from { opacity: 0; transform: translateY(-8px) scale(0.92); } to { opacity: 1; transform: none; } }
+@media (max-width: 600px) {
+  .region-menu { top: calc(16px + 5px + 28px + 10px + env(safe-area-inset-top, 0px)); right: calc(max(16px, env(safe-area-inset-right, 0px)) + 48px); width: min(232px, calc(100vw - 32px)); }
+}

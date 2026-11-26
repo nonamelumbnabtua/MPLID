@@ -669,51 +669,134 @@ if (tm) {
   document.addEventListener('visibilitychange', () => { if (!document.hidden) check(); });
 })();
 
-/* ===== Pilih liga (MPL / MDL) di halaman Tim =====
-   Pilihan diingat lewat localStorage dan bisa dibuka langsung lewat index.html#mdl atau #mpl. */
+/* ===== Pilih region (ID / PH) dan liga (MPL / MDL) di halaman Tim =====
+   - Tombol bendera di kanan atas membuka menu pilihan region: ID (MPL + MDL Indonesia) atau PH (MPL Philippines).
+   - Region PH menampilkan tim dari #grid-ph di index.html; pilihan MDL dinonaktifkan karena belum ada data MDL PH.
+   - Pilihan diingat lewat localStorage dan bisa dibuka langsung lewat index.html#ph, #mpl, atau #mdl. */
 (() => {
   const sw = document.getElementById('league-switch');
   if (!sw) return;
+  const root = document.documentElement;
   const btns = [...sw.querySelectorAll('.lg-btn')];
+  const mdlBtn = sw.querySelector('[data-league="mdl"]');
   const sub = document.getElementById('league-sub');
+  const flag = document.getElementById('region-toggle');
+  const menu = document.getElementById('region-menu');
+  const opts = menu ? [...menu.querySelectorAll('.rm-opt')] : [];
+  const gridPh = document.getElementById('grid-ph');
+  const gridMy = document.getElementById('grid-my');
+  /* region selain ID: kartunya ditulis langsung di index.html (#grid-ph, #grid-my).
+     Region baru: tambah satu entri di sini + satu <li> di menu region + satu <ul class="team-grid"> di index.html. */
+  const EXT = {
+    ph: { grid: gridPh, label: 'MPL Philippines' },
+    my: { grid: gridMy, label: 'MPL Malaysia' }
+  };
   const LEAGUES = {
     mpl: { grid: document.getElementById('grid-mpl'), label: () => 'MPL Indonesia · ' + document.querySelectorAll('#grid-mpl .team-card').length + ' tim' },
     mdl: { grid: document.getElementById('grid-mdl'), label: () => 'MDL Indonesia · ' + document.querySelectorAll('#grid-mdl .team-card').length + ' tim' }
   };
-  const KEY = 'mpl-league';
-  const read = () => { try { return localStorage.getItem(KEY); } catch (e) { return null; } };
-  const write = v => { try { localStorage.setItem(KEY, v); } catch (e) {} };
+  const REGION_NAME = { id: 'Indonesia', ph: 'Filipina', my: 'Malaysia' };
+  const KEY = 'mpl-league', RKEY = 'mpl-region';
+  const read = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  const write = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
 
-  function select(id, save) {
-    if (!LEAGUES[id]) return;
-    sw.dataset.active = id;
-    document.documentElement.dataset.league = id;
+  const hasGrid = code => !!(EXT[code] && EXT[code].grid && EXT[code].grid.children.length);
+  const extLabel = code => EXT[code].label + ' · ' + EXT[code].grid.querySelectorAll('.team-card').length + ' tim';
+
+  /* --- status & tampilan --- */
+  let region = 'id', league = 'mpl';
+  function paint() {
+    const ph = region !== 'id';                   // region luar Indonesia (PH / MY): hanya MPL
+    const shownLeague = ph ? 'mpl' : league;
+    root.dataset.region = region;
+    root.dataset.league = shownLeague;
+    sw.dataset.active = shownLeague;
     btns.forEach(b => {
-      const on = b.dataset.league === id;
+      const on = b.dataset.league === shownLeague;
       b.setAttribute('aria-selected', String(on));
       b.tabIndex = on ? 0 : -1;
     });
-    Object.entries(LEAGUES).forEach(([k, l]) => { l.grid.hidden = k !== id; });
-    sub.textContent = LEAGUES[id].label();
-    if (save) { write(id); history.replaceState(null, '', '#' + id); window.scrollTo(0, 0); }
+    mdlBtn.disabled = ph;
+    mdlBtn.title = ph ? 'MDL ' + REGION_NAME[region] + ' belum tersedia' : '';
+    LEAGUES.mpl.grid.hidden = ph || shownLeague !== 'mpl';
+    LEAGUES.mdl.grid.hidden = ph || shownLeague !== 'mdl';
+    Object.keys(EXT).forEach(code => { if (EXT[code].grid) EXT[code].grid.hidden = region !== code; });
+    sub.textContent = ph ? extLabel(region) : LEAGUES[shownLeague].label();
+    if (flag) {
+      flag.dataset.region = region;
+      flag.setAttribute('aria-label', 'Region: ' + REGION_NAME[region] + '. Tekan untuk memilih region');
+      flag.title = 'Region: ' + REGION_NAME[region] + ' (tekan untuk memilih region)';
+    }
+    opts.forEach(o => {
+      const on = o.dataset.region === region;
+      o.setAttribute('aria-selected', String(on));
+      o.tabIndex = on ? 0 : -1;
+    });
+  }
+  function save() {
+    write(RKEY, region); write(KEY, league);
+    history.replaceState(null, '', '#' + (region !== 'id' ? region : league));
+    window.scrollTo(0, 0);
   }
 
   btns.forEach((b, i) => {
-    b.addEventListener('click', () => select(b.dataset.league, true));
+    b.addEventListener('click', () => { if (b.disabled) return; league = b.dataset.league; paint(); save(); });
     b.addEventListener('keydown', e => {
-      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      if (region !== 'id' || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
       const n = btns[(i + (e.key === 'ArrowRight' ? 1 : btns.length - 1)) % btns.length];
-      select(n.dataset.league, true); n.focus();
+      league = n.dataset.league; paint(); save(); n.focus();
     });
   });
+  /* --- menu pilih region --- */
+  function setMenu(open, focusBack) {
+    if (!menu || !flag) return;
+    menu.hidden = !open;
+    flag.setAttribute('aria-expanded', String(open));
+    menu.classList.toggle('open', open);
+    if (open) { const cur = opts.find(o => o.dataset.region === region) || opts[0]; if (cur) cur.focus(); }
+    else if (focusBack) flag.focus();
+  }
+  function pick(code) {
+    if (!REGION_NAME[code]) return;
+    if (code !== 'id' && !hasGrid(code)) return;   // region tanpa data: tetap di region sekarang
+    const changed = code !== region;
+    region = code;
+    setMenu(false, true);
+    if (changed) { paint(); save(); }
+  }
+  if (flag && menu) {
+    flag.addEventListener('click', () => setMenu(menu.hidden));
+    flag.addEventListener('keydown', e => { if (e.key === 'ArrowDown' && menu.hidden) { e.preventDefault(); setMenu(true); } });
+    opts.forEach((o, i) => {
+      o.addEventListener('click', () => pick(o.dataset.region));
+      o.addEventListener('keydown', e => {
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+          e.preventDefault();
+          opts[(i + (e.key === 'ArrowDown' ? 1 : opts.length - 1)) % opts.length].focus();
+        } else if (e.key === 'Home') { e.preventDefault(); opts[0].focus(); }
+        else if (e.key === 'End') { e.preventDefault(); opts[opts.length - 1].focus(); }
+      });
+    });
+    document.addEventListener('pointerdown', e => { if (!menu.hidden && !menu.contains(e.target) && !flag.contains(e.target)) setMenu(false); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { e.stopPropagation(); setMenu(false, true); } });
+    document.addEventListener('focusin', e => { if (!menu.hidden && !menu.contains(e.target) && !flag.contains(e.target)) setMenu(false); });
+  }
 
   const hash = location.hash.slice(1).toLowerCase();
-  select(LEAGUES[hash] ? hash : (LEAGUES[read()] ? read() : 'mpl'), false);
-  window.addEventListener('mdl:updated', () => { if (sw.dataset.active === 'mdl') sub.textContent = LEAGUES.mdl.label(); });
+  if (EXT[hash]) region = hash;
+  else if (LEAGUES[hash]) league = hash;
+  else {
+    if (EXT[read(RKEY)]) region = read(RKEY);
+    if (LEAGUES[read(KEY)]) league = read(KEY);
+  }
+  if (EXT[hash] && LEAGUES[read(KEY)]) league = read(KEY);   // ingat liga ID terakhir
+  if (region !== 'id' && !hasGrid(region)) region = 'id';    // tanpa data region itu: kembali ke ID
+  paint();
+  window.addEventListener('mdl:updated', () => { if (region === 'id' && league === 'mdl') sub.textContent = LEAGUES.mdl.label(); });
 })();
 
-/* ===== Logo tim MDL yang belum ada: sembunyikan gambar rusak, pakai nama tim ===== */
-document.querySelectorAll('#grid-mdl .team-logo').forEach(img => {
+/* ===== Logo tim MDL / PH yang belum ada: sembunyikan gambar rusak, pakai nama tim ===== */
+document.querySelectorAll('#grid-mdl .team-logo, #grid-ph .team-logo, #grid-my .team-logo').forEach(img => {
   const mark = () => {
     const card = img.closest('.team-card');
     card.classList.add('no-logo');

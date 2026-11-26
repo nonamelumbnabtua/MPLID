@@ -26,8 +26,8 @@
    diubah di sini atau di file JSON online-nya.
    ===================================================================== */
 window.MPL_DATA = {
-  "version": 1,
-  "updated": "2026-11-23",
+  "version": 2,
+  "updated": "2026-11-24",
   "remoteUrl": "",
   "teams": {
     "AE": {
@@ -62,6 +62,10 @@ window.MPL_DATA = {
           [
             "Roamer",
             "Alenxander"
+          ],
+          [
+            "Roamer",
+            "Ivann"
           ]
         ],
         "staff": [
@@ -118,7 +122,20 @@ window.MPL_DATA = {
             "Miguel"
           ]
         ],
-        "staff": [],
+        "staff": [
+          [
+            "Head Coach",
+            "K DOT"
+          ],
+          [
+            "Asisten Pelatih",
+            "Rubenhood"
+          ],
+          [
+            "Analis",
+            "Her"
+          ]
+        ],
         "note": "Bigetron mempertahankan skuad juara Season 17 dan hanya menambah Miguel sebagai pemain cadangan. Di game ketujuh grand final S18, Shogun terpilih sebagai player of the game."
       },
       "latest": {
@@ -162,9 +179,26 @@ window.MPL_DATA = {
           [
             "Cadangan",
             "RuL Good"
+          ],
+          [
+            "Jungler",
+            "Hazle"
+          ],
+          [
+            "Roamer",
+            "Shanee"
           ]
         ],
-        "staff": [],
+        "staff": [
+          [
+            "Head Coach",
+            "Coach Right"
+          ],
+          [
+            "Analis",
+            "Laufeyson"
+          ]
+        ],
         "note": "Menurut Dot Esports, jungler asal Filipina Kayn naik ke tim utama menggantikan Dolynn. Dewa United juga kehilangan Muezza menjelang musim."
       },
       "latest": {
@@ -212,12 +246,24 @@ window.MPL_DATA = {
           [
             "Pemain",
             "Bravo"
+          ],
+          [
+            "Mid Laner",
+            "Ryzaa"
+          ],
+          [
+            "Roamer",
+            "EgaTzy"
           ]
         ],
         "staff": [
           [
             "Pelatih",
             "Aldo"
+          ],
+          [
+            "Analis",
+            "SamoHt"
           ]
         ],
         "note": "Daftar roster awal Season 18. Susunan pemain dapat berubah selama musim berjalan."
@@ -257,6 +303,18 @@ window.MPL_DATA = {
           [
             "Gold Laner",
             "KennzyySkie"
+          ],
+          [
+            "EXP Laner",
+            "Febriii"
+          ],
+          [
+            "Jungler",
+            "Maykidss"
+          ],
+          [
+            "Roamer",
+            "Frenzyy"
           ]
         ],
         "staff": [
@@ -267,6 +325,10 @@ window.MPL_DATA = {
           [
             "Team Manager",
             "MxMoreee"
+          ],
+          [
+            "Asisten Pelatih",
+            "Vivy"
           ]
         ],
         "note": "Geek Fam masuk Season 18 tanpa roamer lamanya, Baloyskie, yang pindah menjadi asisten pelatih ONIC. AudyTzy bergabung sebagai roamer baru dan Erpang kembali sebagai head coach."
@@ -315,7 +377,20 @@ window.MPL_DATA = {
             "Aprho"
           ]
         ],
-        "staff": [],
+        "staff": [
+          [
+            "Head Coach",
+            "Ynot"
+          ],
+          [
+            "Asisten Pelatih",
+            "Jacklee"
+          ],
+          [
+            "Analis",
+            "Han"
+          ]
+        ],
         "note": "Di grand final, Jiizee terpilih sebagai pemain terbaik game keempat."
       },
       "latest": {
@@ -359,6 +434,10 @@ window.MPL_DATA = {
           [
             "Pemain",
             "SsamueL"
+          ],
+          [
+            "Mid Laner",
+            "Killuaa"
           ]
         ],
         "staff": [
@@ -416,6 +495,30 @@ window.MPL_DATA = {
           [
             "Mid Laner",
             "Rinz"
+          ],
+          [
+            "EXP Laner",
+            "Joshua"
+          ],
+          [
+            "Jungler",
+            "Faviannn"
+          ],
+          [
+            "Mid Laner",
+            "Hajirin"
+          ],
+          [
+            "Gold Laner",
+            "Habil"
+          ],
+          [
+            "Roamer",
+            "Said"
+          ],
+          [
+            "Roamer",
+            "Excellent99"
           ]
         ],
         "staff": [
@@ -430,6 +533,10 @@ window.MPL_DATA = {
           [
             "Manajer",
             "Maverick"
+          ],
+          [
+            "Asisten Pelatih",
+            "Kayleb"
           ]
         ],
         "note": "Daftar roster awal Season 18. Susunan pemain dapat berubah selama musim berjalan."
@@ -482,6 +589,10 @@ window.MPL_DATA = {
           [
             "Staf Pelatih",
             "Facehugger"
+          ],
+          [
+            "Asisten Pelatih",
+            "Pahlevi"
           ]
         ],
         "note": "Di lini gold lane, Keven menggantikan Kyou sebagai carry baru untuk Season 18."
