@@ -64,7 +64,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--focus); outline
 .brand {
   position: fixed;
   top: calc(16px + env(safe-area-inset-top, 0px));
-  left: max(16px, calc((100% - 1100px) / 2), env(safe-area-inset-left, 0px));
+  left: max(16px, env(safe-area-inset-left, 0px));
   z-index: 1001;
   display: block;
 }
@@ -760,7 +760,11 @@ body.tp { --team: #d62828; --team-ink: #fff; }
 .tp-seasons b { display: block; font-family: var(--label); font-size: 0.9rem; color: #222; }
 .tp-seasons span { display: block; margin-top: 2px; font-size: 0.74rem; color: #666; }
 .tp-seasons li.win { background: linear-gradient(180deg, color-mix(in srgb, var(--team) 82%, #fff), var(--team)); }
-.tp-seasons li.win b, .tp-seasons li.win span { color: var(--team-ink); }
+.tp-seasons li.win b, .tp-seasons li.win span { color: var(--season-win-ink, var(--team-ink)); }
+.tp:is([data-team="EVOS"], [data-team="RRQ"]) .tp-seasons { --season-win-ink: #14141a; }
+.tp:is([data-team="BTR"], [data-team="TLID"]) .tp-seasons li.win {
+  background: linear-gradient(180deg, var(--team), color-mix(in srgb, var(--team) 90%, #000));
+}
 
 .tp-src { margin-top: 26px; }
 
@@ -916,6 +920,7 @@ html[data-theme="dark"] .tp-seasons li:not(.win) span { color: var(--txt-mute); 
 @media (max-width: 600px) {
   .brand-logo { width: 48px; height: 43px; }
   .theme-toggle { bottom: calc(84px + env(safe-area-inset-bottom, 0px)); width: 40px; height: 40px; font-size: 20px; }
+  .theme-toggle:has(+ .lang-flag) { top: calc(15px + env(safe-area-inset-top, 0px)); bottom: auto; }
   .bg-logos img { scale: 0.7; }           /* logo latar lebih kecil agar tidak sesak */
   .tm-overlay { padding: max(12px, env(safe-area-inset-top, 0px)) 12px max(12px, env(safe-area-inset-bottom, 0px)); }
   .tm-box { max-height: calc(100dvh - 24px); }
@@ -1016,7 +1021,7 @@ html[data-theme="dark"] .lang-flag {
     0 4px 12px rgba(0, 0, 0, 0.5);
 }
 @media (max-width: 600px) {
-  .lang-flag { top: calc(16px + 5px + env(safe-area-inset-top, 0px)); height: 28px; padding: 0 4px 0 11px; gap: 6px; }
+  .lang-flag { top: calc(16px + 5px + env(safe-area-inset-top, 0px)); right: calc(max(16px, env(safe-area-inset-right, 0px)) + 48px); height: 28px; padding: 0 4px 0 11px; gap: 6px; }
   .lang-flag::before { font-size: 12px; }
   .lang-flag::after { width: 17px; height: 17px; }
 }
@@ -1293,5 +1298,5 @@ html[data-theme="dark"] .rm-opt:hover, html[data-theme="dark"] .rm-opt:focus-vis
 html[data-theme="dark"] .rm-opt:focus-visible { outline-color: #fff; }
 @keyframes rm-in { from { opacity: 0; transform: translateY(-8px) scale(0.92); } to { opacity: 1; transform: none; } }
 @media (max-width: 600px) {
-  .region-menu { top: calc(16px + 5px + 28px + 10px + env(safe-area-inset-top, 0px)); width: min(232px, calc(100vw - 32px)); }
+  .region-menu { top: calc(16px + 5px + 28px + 10px + env(safe-area-inset-top, 0px)); right: calc(max(16px, env(safe-area-inset-right, 0px)) + 48px); width: min(232px, calc(100vw - 80px)); }
 }

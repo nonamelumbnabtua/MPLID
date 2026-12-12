@@ -26,7 +26,7 @@
    diubah di sini atau di file JSON online-nya.
    ===================================================================== */
 window.MPL_DATA = {
-  "version": 2,
+  "version": 3,
   "updated": "2026-11-24",
   "remoteUrl": "",
   "teams": {
@@ -191,8 +191,12 @@ window.MPL_DATA = {
         ],
         "staff": [
           [
-            "Head Coach",
+            "Pelatih kepala",
             "Coach Right"
+          ],
+          [
+            "Asisten pelatih",
+            "Coach Link"
           ],
           [
             "Analis",
@@ -815,22 +819,55 @@ const TEAM_POPUP_DATA = {
     sources: [['GosuGamers: profil Team Liquid ID', 'https://gosugamers.net/mobile-legends/features/73757-m6-world-championship-team-profile-team-liquid-id-the-cavalry-of-new-blood'], WIKI_MPL]
   },
   'ph-onicph': {
-    name: 'ONIC Esports',
-    page: 'teams/PH/Mobile-legends-bang-bang/MPL/onicph.html',
-    short: 'ONIC Esports didirikan pada 26 Juli 2018 di Jakarta oleh Justin Widjaja dan berjulukan “King of Sky”. Sejak debut di MPL ID Season 2, ONIC menjadi tim tersukses liga dengan 8 gelar juara MPL Indonesia.',
-    facts: [['Berdiri', '26 Juli 2018, Jakarta'], ['Pendiri', 'Justin Widjaja'], ['Juara MPL PH', '1× (S14)'], ['Identitas', 'Kuning-hitam, maskot landak']],
-    timeline: [
-      ['2018', 'ONIC berdiri dan divisi MLBB-nya bergabung ke MPL Indonesia pada Season 2.'],
-      ['2019 · S3', 'Juara MPL ID pertama; juga juara MSC 2019.'],
-      ['2021 · S8', 'Juara MPL ID; menjuarai MPL Invitational 2021.'],
-      ['2022 · S10', 'Juara MPL ID; menjuarai MPL Invitational 2022.'],
-      ['2023 · S11–S12', 'Juara MPL ID dua musim beruntun dan menjuarai MSC 2023.'],
-      ['2023', 'Runner-up M5 World Championship.'],
-      ['2024 · S13', 'Juara MPL ID sebagai Fnatic ONIC (kemitraan Mei 2024 – Januari 2025).'],
-      ['2025 · S15–S16', 'Kembali memakai nama ONIC dan juara dua musim beruntun.'],
-      ['2026 · S17', 'Mencapai final, tetapi menjadi runner-up setelah kalah dari Bigetron by Vitality.']
+    "name": "ONIC Philippines",
+    "page": "teams/PH/Mobile-legends-bang-bang/MPL/onicph.html",
+    "short": "ONIC Philippines adalah tim Mobile Legends yang berlaga di MPL Filipina sejak Season 4. Tim ini meraih gelar MPL PH pertamanya pada Season 14 dan menutup 2024 sebagai juara M6 World Championship.",
+    "facts": [
+      [
+        "Debut MPL PH",
+        "Season 4 (2019)"
+      ],
+      [
+        "Juara MPL PH",
+        "Season 14"
+      ],
+      [
+        "Gelar dunia",
+        "M6 World Championship (2024)"
+      ]
     ],
-    notes: ['Basis penggemar ONIC dikenal sebagai SONIC Republic. Pada Maret 2025, ONIC termasuk tiga organisasi Indonesia yang terpilih dalam Club Partner Program Esports World Cup Foundation.'],
-    sources: [['Wikipedia: ONIC Esports', 'https://en.wikipedia.org/wiki/Onic_Esports'], WIKI_MPL]
+    "timeline": [
+      [
+        "2019 / S4",
+        "Debut di MPL Filipina dan finis sebagai runner-up."
+      ],
+      [
+        "2021 / S8",
+        "Kembali mencapai grand final MPL Filipina."
+      ],
+      [
+        "2024 / S14",
+        "Meraih gelar liga pertama dan kemudian memenangi M6."
+      ],
+      [
+        "2025",
+        "Finis kedua di MPL PH S15 dan ketiga di MSC."
+      ],
+      [
+        "2026",
+        "Finis ketiga di S17 dan keempat di S18."
+      ]
+    ],
+    "notes": [],
+    "sources": [
+      [
+        "Liquipedia: rekor MPL Filipina",
+        "https://liquipedia.net/mobilelegends/MPL_Philippines"
+      ],
+      [
+        "Liquipedia: hasil ONIC Philippines",
+        "https://liquipedia.net/mobilelegends/ONIC_Philippines/Results"
+      ]
+    ]
   }
 };
