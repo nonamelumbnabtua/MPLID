@@ -4,7 +4,7 @@
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0d1117,100:2563eb&height=200&section=header&text=MLBB%20Esports%20Directory&fontSize=38&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=Personal%20Project%20%7C%20Esports%20%7C%20Web%20Development&descAlignY=58&descSize=15" width="100%"/>
 
 <!-- Logo -->
-<img src="img/ID/Logo_Liga_MPL_Indonesia_1.png" width="120" alt="MPL Indonesia"/>
+<img src="assets/img/ID/MPL/Logo_Liga_MPL_Indonesia_1.png" width="120" alt="MPL Indonesia"/>
 
 # MLBB Esports Directory
 
@@ -92,25 +92,29 @@ Proyek ini dikembangkan menggunakan:
 ## Struktur Direktori
 
 ```text
-Root/
-├── css/
-│   └── Style.css
-│
-├── ID/
-│   └── Mobile-legends-bang-bang/
-│       ├── MPL/
-│       └── MDL/
-│
-├── img/
+.
+├── assets/
+│   ├── css/
+│   │   └── Style.css
+│   ├── img/
+│   │   ├── ID/
+│   │   │   ├── MDL/
+│   │   │   └── MPL/
+│   │   ├── MY/
+│   │   │   └── MPL/
+│   │   └── PH/
+│   │       └── MPL/
+│   └── js/
+│       ├── Data.js
+│       └── Script.js
+├── teams/
 │   ├── ID/
-│   ├── MDL/
-│   ├── PH/
-│   └── MY/
-│
-├── js/
-│   ├── Data.js
-│   └── Script.js
-│
+│   │   ├── Mobile-legends-bang-bang/
+│   │   │   └── MPL/
+│   │   └── Pubg-mobile/
+│   └── PH/
+│       └── Mobile-legends-bang-bang/
+│           └── MPL/
 ├── index.html
 └── README.md
 ```
@@ -119,10 +123,10 @@ Root/
 
 | Direktori / File | Keterangan |
 |------------------|------------|
-| `css/` | Menyimpan file CSS untuk mengatur tampilan website. |
-| `ID/` | Menyimpan halaman tim esports region Indonesia. |
-| `img/` | Menyimpan logo tim, logo liga, dan aset gambar. |
-| `js/` | Menyimpan data dan logika JavaScript. |
+| `assets/css/` | Menyimpan file CSS untuk mengatur tampilan website. |
+| `teams/` | Menyimpan halaman profil tim berdasarkan negara, game, dan liga. |
+| `assets/img/` | Menyimpan logo tim, logo liga, dan aset gambar. |
+| `assets/js/` | Menyimpan data dan logika JavaScript. |
 | `Style.css` | Mengatur desain dan tampilan utama website. |
 | `Data.js` | Menyimpan data dan informasi tim esports. |
 | `Script.js` | Mengatur interaksi dan fungsionalitas website. |

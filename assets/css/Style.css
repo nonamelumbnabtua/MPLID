@@ -786,8 +786,8 @@ body.tp { --team: #d62828; --team-ink: #fff; }
    ===================================================================== */
 .theme-toggle {
   position: fixed;
-  top: calc(16px + env(safe-area-inset-top, 0px));
-  right: max(16px, calc((100% - 1100px) / 2), env(safe-area-inset-right, 0px));
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  right: max(16px, env(safe-area-inset-right, 0px));
   z-index: 1001;
   display: grid; place-items: center;
   width: 44px; height: 44px;
@@ -915,7 +915,7 @@ html[data-theme="dark"] .tp-seasons li:not(.win) span { color: var(--txt-mute); 
 /* Tablet kecil & HP besar */
 @media (max-width: 600px) {
   .brand-logo { width: 48px; height: 43px; }
-  .theme-toggle { width: 40px; height: 40px; font-size: 20px; }
+  .theme-toggle { bottom: calc(84px + env(safe-area-inset-bottom, 0px)); width: 40px; height: 40px; font-size: 20px; }
   .bg-logos img { scale: 0.7; }           /* logo latar lebih kecil agar tidak sesak */
   .tm-overlay { padding: max(12px, env(safe-area-inset-top, 0px)) 12px max(12px, env(safe-area-inset-bottom, 0px)); }
   .tm-box { max-height: calc(100dvh - 24px); }
@@ -971,7 +971,7 @@ html[data-theme="dark"] .tp-seasons li:not(.win) span { color: var(--txt-mute); 
 .lang-flag {
   position: fixed;
   top: calc(16px + 6px + env(safe-area-inset-top, 0px));
-  right: calc(max(16px, calc((100% - 1100px) / 2), env(safe-area-inset-right, 0px)) + 54px);
+  right: max(16px, env(safe-area-inset-right, 0px));
   z-index: 1001;
   box-sizing: border-box;
   display: flex; align-items: center; gap: 8px;
@@ -1016,13 +1016,13 @@ html[data-theme="dark"] .lang-flag {
     0 4px 12px rgba(0, 0, 0, 0.5);
 }
 @media (max-width: 600px) {
-  .lang-flag { top: calc(16px + 5px + env(safe-area-inset-top, 0px)); right: calc(max(16px, env(safe-area-inset-right, 0px)) + 48px); height: 28px; padding: 0 4px 0 11px; gap: 6px; }
+  .lang-flag { top: calc(16px + 5px + env(safe-area-inset-top, 0px)); height: 28px; padding: 0 4px 0 11px; gap: 6px; }
   .lang-flag::before { font-size: 12px; }
   .lang-flag::after { width: 17px; height: 17px; }
 }
 
 /* =====================================================================
-   BAR ATAS KACA (logo MPL, bendera, tombol tema)
+   BAR ATAS KACA (logo MPL dan pemilih region)
    Konten yang di-scroll di belakangnya tampak buram.
    ===================================================================== */
 :root { --top-h: calc(82px + env(safe-area-inset-top, 0px)); }
@@ -1242,7 +1242,7 @@ html:not([data-theme="dark"]) .bg-logos img.logo-white { filter: invert(1) brigh
 .region-menu {
   position: fixed;
   top: calc(16px + 6px + 32px + 10px + env(safe-area-inset-top, 0px));
-  right: calc(max(16px, calc((100% - 1100px) / 2), env(safe-area-inset-right, 0px)) + 54px);
+  right: max(16px, env(safe-area-inset-right, 0px));
   z-index: 1002;
   width: 232px;
   padding: 8px;
@@ -1293,5 +1293,5 @@ html[data-theme="dark"] .rm-opt:hover, html[data-theme="dark"] .rm-opt:focus-vis
 html[data-theme="dark"] .rm-opt:focus-visible { outline-color: #fff; }
 @keyframes rm-in { from { opacity: 0; transform: translateY(-8px) scale(0.92); } to { opacity: 1; transform: none; } }
 @media (max-width: 600px) {
-  .region-menu { top: calc(16px + 5px + 28px + 10px + env(safe-area-inset-top, 0px)); right: calc(max(16px, env(safe-area-inset-right, 0px)) + 48px); width: min(232px, calc(100vw - 32px)); }
+  .region-menu { top: calc(16px + 5px + 28px + 10px + env(safe-area-inset-top, 0px)); width: min(232px, calc(100vw - 32px)); }
 }
