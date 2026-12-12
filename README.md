@@ -105,8 +105,12 @@ Proyek ini dikembangkan menggunakan:
 │   │   └── PH/
 │   │       └── MPL/
 │   └── js/
-│       ├── Data.js
-│       └── Script.js
+│       ├── site-ui.js
+│       ├── team-directory.js
+│       ├── team-popup.js
+│       ├── team-profile.js
+│       ├── teams-data.js
+│       └── theme.js
 ├── teams/
 │   ├── ID/
 │   │   ├── Mobile-legends-bang-bang/
@@ -128,8 +132,12 @@ Proyek ini dikembangkan menggunakan:
 | `assets/img/` | Menyimpan logo tim, logo liga, dan aset gambar. |
 | `assets/js/` | Menyimpan data dan logika JavaScript. |
 | `Style.css` | Mengatur desain dan tampilan utama website. |
-| `Data.js` | Menyimpan data dan informasi tim esports. |
-| `Script.js` | Mengatur interaksi dan fungsionalitas website. |
+| `teams-data.js` | Menyimpan data tim dan sejarah untuk pop-up. |
+| `team-directory.js` | Mengatur panji, region, dan liga. |
+| `team-popup.js` | Mengatur pop-up sejarah tim. |
+| `team-profile.js` | Memuat data roster dan musim di halaman profil. |
+| `theme.js` | Mengatur dan menyimpan pilihan tema. |
+| `site-ui.js` | Mengatur navigasi dan interaksi global. |
 | `index.html` | Halaman utama website. |
 | `README.md` | Dokumentasi utama proyek. |
 

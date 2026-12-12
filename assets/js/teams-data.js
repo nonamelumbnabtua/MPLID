@@ -656,3 +656,181 @@ window.MDL_DATA = {
     "VL":   { "name": "VL Team",          "href": "teams/ID/Mobile-legends-bang-bang/MDL/vlteam.html",          "logo": "assets/img/ID/MDL/VL_Team.png",                                "color": "#2a9d8f" }
   }
 };
+
+/* Data sejarah tim untuk pop-up direktori. */
+const WIKI_MPL = ['Wikipedia: MPL Indonesia', 'https://en.wikipedia.org/wiki/MPL_Indonesia'];
+const TEAM_POPUP_DATA = {
+  'id-alterego': {
+    name: 'Alter Ego Esports',
+    page: 'teams/ID/Mobile-legends-bang-bang/MPL/alterego.html',
+    short: 'Alter Ego dipimpin pemilik sekaligus CEO Delwyn Sukamto. Tim Mobile Legends-nya debut di MPL Indonesia Season 3 (2019), dijuluki “dark horse” pada Season 4, lalu menjadi runner-up Season 6 (2020) dan Season 16 (2025). Pada 2020 mereka juga menjuarai MPL Invitational.',
+    facts: [['Pemilik / CEO', 'Delwyn Sukamto'], ['Debut MPL ID', 'Season 3 (2019)'], ['Runner-up MPL ID', 'Season 6 & Season 16'], ['Gelar lain', 'MPL Invitational 2020']],
+    timeline: [
+      ['2019 · S3', 'Debut di MPL ID. Kalah 2–1 dari Louvre di playoff dan finis di peringkat 5.'],
+      ['2019 · S4', 'Peringkat 3 klasemen musim reguler (10 menang, 4 kalah) dan dijuluki “dark horse”; disingkirkan RRQ di playoff.'],
+      ['2020 · S5', 'Musim berat dengan 7 kekalahan dari 14 laga; tersingkir di hari pertama playoff oleh ONIC (2–1).'],
+      ['2020 · S6', 'Memuncaki klasemen reguler (11 menang, 3 kalah), lolos ke final namun kalah dari RRQ Hoshi — runner-up.'],
+      ['2020', 'Juara MPL Invitational, gelar pro pertama di Mobile Legends; menang di final atas Bren Esports (Filipina) tanpa kehilangan poin.'],
+      ['2025 · S16', 'Kembali ke final MPL ID dan finis sebagai runner-up setelah kalah dari ONIC.']
+    ],
+    notes: ['Alter Ego mengawali kiprahnya di kompetisi IESPL, tempat mereka debut sebagai tim pendatang dan finis di puncak klasemen.'],
+    sources: [['DuniaGames: profil Alter Ego', 'https://duniagames.co.id/amp/discover/article/profil-singkat-tim-mobile-legends-alter-ego/en'], WIKI_MPL]
+  },
+  'id-bigetronbyvitality': {
+    name: 'Bigetron by Vitality',
+    page: 'teams/ID/Mobile-legends-bang-bang/MPL/bigetronbyvitality.html',
+    short: 'Bigetron Esports didirikan pada 2017 oleh Edwin Chia, yang masih menjabat CEO. Pada Mei 2025 organisasinya diakuisisi Team Vitality dan berganti nama menjadi Bigetron by Vitality. Tim Mobile Legends-nya menjuarai MPL Indonesia Season 17 dan Season 18 (2026).',
+    facts: [['Didirikan', '2017'], ['Pendiri & CEO', 'Edwin Chia'], ['Pemilik', 'Team Vitality (sejak 2025)'], ['Juara MPL ID', 'Season 17 & Season 18 (2026)']],
+    timeline: [
+      ['2017', 'Bigetron Esports didirikan oleh Edwin Chia.'],
+      ['2018 · S1', 'Tampil di MPL ID sejak musim pertama dengan nama Bigetron Player Kill.'],
+      ['2019', 'Divisi PUBG Mobile menjuarai PUBG Mobile Club Open – Fall Split Global Finals.'],
+      ['S5–S14', 'Berkompetisi dengan nama Bigetron Alpha.'],
+      ['2021 · S7', 'Runner-up MPL ID, kalah dari EVOS Legends.'],
+      ['2024', 'Team Vitality lebih dulu mengakuisisi tim putri MLBB Bigetron.'],
+      ['2025', 'Team Vitality mengakuisisi seluruh organisasi; berganti nama menjadi Bigetron by Vitality.'],
+      ['2026 · S17', 'Juara MPL ID setelah mengalahkan ONIC di final.'],
+      ['2026 · S18', 'Juara MPL ID kedua beruntun; Natus Vincere menjadi runner-up.']
+    ],
+    notes: ['Bigetron memiliki empat divisi mobile: Mobile Legends, PUBG Mobile, Free Fire, dan Honor of Kings. Edwin Chia tetap memimpin operasional bisnis di Indonesia setelah akuisisi.'],
+    sources: [WIKI_MPL, ['Esports Insider: akuisisi Bigetron', 'https://esportsinsider.com/2025/05/team-vitality-acquires-bigetron-esports-interview-mlbb']]
+  },
+  'id-dewaunited': {
+    name: 'Dewa United Esports',
+    page: 'teams/ID/Mobile-legends-bang-bang/MPL/dewaunited.html',
+    short: 'Tim MLBB Dewa United Esports berdiri pada 18 Februari 2021 dan bergabung ke MPL Indonesia Season 12 (2023) sebagai tim kesembilan liga. Sebelumnya mereka menjuarai Delta Cup MLBB: Around Nation (2022) dan menjadi runner-up MDL ID Season 7.',
+    facts: [['Tim MLBB berdiri', '18 Februari 2021'], ['Pendiri', 'Tommy Hermawan Lo'], ['Debut MPL ID', 'Season 12 (2023)'], ['CEO', 'David Gadun']],
+    timeline: [
+      ['2021', 'Tim MLBB Dewa United Esports berdiri pada 18 Februari 2021.'],
+      ['2022', 'Juara Delta Cup MLBB: Around Nation.'],
+      ['MDL ID S7', 'Finis sebagai runner-up Mobile Legends Development League Indonesia Season 7.'],
+      ['2023 · S12', 'Debut di MPL ID sebagai tim ekspansi (tim kesembilan) dan langsung lolos playoff, peringkat 5–6.'],
+      ['2024 · S13', 'Finis di peringkat 9.'],
+      ['2024 · S14', 'Finis di peringkat 7.']
+    ],
+    notes: [],
+    sources: [['DuniaGames: Dewa United MLBB', 'https://duniagames.co.id/amp/discover/article/dewa-united-mlbb/en'], WIKI_MPL]
+  },
+  'id-evos': {
+    name: 'EVOS Esports',
+    page: 'teams/ID/Mobile-legends-bang-bang/MPL/evos.html',
+    short: 'EVOS berdiri di Jakarta pada 2016, awalnya dengan divisi Dota 2 sebelum merambah Mobile Legends dan game lain. Di MPL Indonesia mereka tampil sebagai EVOS Esports, EVOS Legends, EVOS Glory, hingga kini EVOS, dan meraih dua gelar juara (Season 4 dan Season 7).',
+    facts: [['Berdiri', '2016, Jakarta'], ['Warna tim', 'Biru & putih'], ['Juara MPL ID', '2× (Season 4 & 7)'], ['Runner-up MPL ID', '5× (S1, S2, S5, S11, S13)']],
+    timeline: [
+      ['2016', 'EVOS Esports berdiri di Jakarta (21 Agustus 2016 menurut Wikipedia), dimulai dari divisi Dota 2.'],
+      ['2018 · S1–S3', 'Tampil sebagai EVOS Esports; runner-up pada Season 1 dan Season 2.'],
+      ['2019 · S4', 'Sebagai EVOS Legends, juara MPL ID pertama setelah mengalahkan RRQ di grand final.'],
+      ['2019', 'EVOS menjuarai M1 World Championship di Kuala Lumpur — satu-satunya gelar M-series organisasi ini.'],
+      ['2020 · S5', 'Runner-up MPL ID.'],
+      ['2021 · S7', 'Juara MPL ID kedua; Bigetron Alpha menjadi runner-up.'],
+      ['2023 · S11', 'Runner-up MPL ID.'],
+      ['2024 · S13', 'Tampil sebagai EVOS Glory dan kembali menjadi runner-up.'],
+      ['2025', 'Memakai nama EVOS sejak Season 15; terpilih dalam Club Partner Program Esports World Cup Foundation (Maret 2025).']
+    ],
+    notes: ['Nama di MPL ID: EVOS Esports (S1–S3), EVOS Legends (S4–S12), EVOS Glory (S13–S14), dan EVOS (S15 dan seterusnya). Organisasi ini sempat dikenal sebentar sebagai Zero Latitude.'],
+    sources: [['Wikipedia: EVOS Esports', 'https://en.wikipedia.org/wiki/EVOS_Esports'], WIKI_MPL]
+  },
+  'id-geekfam': {
+    name: 'Geek Fam ID',
+    page: 'teams/ID/Mobile-legends-bang-bang/MPL/geekfam.html',
+    short: 'Geek Fam didirikan pada 2016 oleh Joseph Yeoh dan Lim Keat Kuang, bermula dari tim Dota 2. Tim Mobile Legends Indonesia (Geek Fam ID) dibuka pada 2019 lewat MPL ID Season 4. Setelah bertahun-tahun di papan bawah, mereka mencapai final Season 12 dan tampil di M5.',
+    facts: [['Berdiri', '2016'], ['Pendiri', 'Joseph Yeoh & Lim Keat Kuang'], ['Tim MLBB Indonesia', 'Sejak 2019 (Season 4)'], ['Prestasi terbaik', 'Runner-up MPL ID Season 12']],
+    timeline: [
+      ['2016', 'Geek Fam berdiri dan memulai dari tim Dota 2 yang tampil di ESL One Genting dan The International.'],
+      ['2019 · S4', 'Membuka tim Mobile Legends Indonesia, Geek Fam ID, lewat liga franchise MPL ID.'],
+      ['S4–S10', 'Awal yang sulit: sering finis di dasar klasemen dan belum pernah lolos playoff; hasil mulai membaik di Season 10.'],
+      ['2023 · S11', 'Lolos playoff untuk pertama kalinya (musim ini sempat memakai nama Geek Slate).'],
+      ['2023 · S12', 'Mencapai grand final (runner-up setelah ONIC) dan meraih tiket M5 World Championship, M-series pertama mereka.']
+    ],
+    notes: ['Geek Fam juga memiliki divisi putri Geek Girls (Mobile Legends dan PUBG Mobile) serta Geek Academy yang melatih calon pemain profesional.'],
+    sources: [['VCGamers: fakta Geek Fam', 'https://www.vcgamers.com/news/en/5-interesting-facts-about-geek-fam'], WIKI_MPL]
+  },
+  'id-navi': {
+    name: 'Natus Vincere',
+    page: 'teams/ID/Mobile-legends-bang-bang/MPL/navi.html',
+    short: 'Natus Vincere (NAVI) adalah organisasi esports asal Ukraina. NAVI pertama masuk Mobile Legends pada 2021 lewat roster Deus Vult, lalu kembali pada 2025 dengan mengambil slot Rebellion Esports di MPL Indonesia Season 15. Debutnya tanpa kemenangan, tetapi mereka mencapai final Season 18 (2026).',
+    facts: [['Asal organisasi', 'Ukraina'], ['MLBB pertama', '2021 (roster Deus Vult)'], ['Masuk MPL ID', 'Season 15 (2025)'], ['Prestasi terbaik', 'Runner-up MPL ID Season 18']],
+    timeline: [
+      ['2021', 'Mengakuisisi roster Deus Vult (Rusia) yang lolos ke M3 World Championship dan finis di peringkat 7–8.'],
+      ['Setelah M3', 'Roster dibubarkan dan NAVI tidak aktif di Mobile Legends untuk beberapa waktu.'],
+      ['2025 · S15', 'Kembali dengan mengambil slot Rebellion Esports di MPL ID — tim yang finis juru kunci di setiap musim sejak Season 8.'],
+      ['2025 · S15', 'Debut yang berat: sepanjang musim reguler belum meraih kemenangan.'],
+      ['2026 · S18', 'Melesat ke grand final MPL ID dan menjadi runner-up setelah kalah dari Bigetron by Vitality.']
+    ],
+    notes: ['NAVI memilih Indonesia dibanding wilayah fokus sebelumnya (CIS) karena kuatnya skena Mobile Legends di sini.'],
+    sources: [['esports.gg: NAVI di MPL ID S15', 'https://esports.gg/news/mobile/navi-joins-mpl-id-season-15-acquires-rebellion-esports-slot'], ['GosuGamers: debut NAVI', 'https://gosugamers.net/mobile-legends/news/75227-natus-vincere-mlbb-goes-winless-to-complete-abysmal-debut-in-mpl-indonesia-season-15'], WIKI_MPL]
+  },
+  'id-onic': {
+    name: 'ONIC Esports',
+    page: 'teams/ID/Mobile-legends-bang-bang/MPL/onic.html',
+    short: 'ONIC Esports didirikan pada 26 Juli 2018 di Jakarta oleh Justin Widjaja dan berjulukan “King of Sky”. Sejak debut di MPL ID Season 2, ONIC menjadi tim tersukses liga dengan 8 gelar juara MPL Indonesia.',
+    facts: [['Berdiri', '26 Juli 2018, Jakarta'], ['Pendiri', 'Justin Widjaja'], ['Juara MPL ID', '8× (S3, 8, 10, 11, 12, 13, 15, 16)'], ['Identitas', 'Kuning-hitam, maskot landak']],
+    timeline: [
+      ['2018', 'ONIC berdiri dan divisi MLBB-nya bergabung ke MPL Indonesia pada Season 2.'],
+      ['2019 · S3', 'Juara MPL ID pertama; juga juara MSC 2019.'],
+      ['2021 · S8', 'Juara MPL ID; menjuarai MPL Invitational 2021.'],
+      ['2022 · S10', 'Juara MPL ID; menjuarai MPL Invitational 2022.'],
+      ['2023 · S11–S12', 'Juara MPL ID dua musim beruntun dan menjuarai MSC 2023.'],
+      ['2023', 'Runner-up M5 World Championship.'],
+      ['2024 · S13', 'Juara MPL ID sebagai Fnatic ONIC (kemitraan Mei 2024 – Januari 2025).'],
+      ['2025 · S15–S16', 'Kembali memakai nama ONIC dan juara dua musim beruntun.'],
+      ['2026 · S17', 'Mencapai final, tetapi menjadi runner-up setelah kalah dari Bigetron by Vitality.']
+    ],
+    notes: ['Basis penggemar ONIC dikenal sebagai SONIC Republic. Pada Maret 2025, ONIC termasuk tiga organisasi Indonesia yang terpilih dalam Club Partner Program Esports World Cup Foundation.'],
+    sources: [['Wikipedia: ONIC Esports', 'https://en.wikipedia.org/wiki/Onic_Esports'], WIKI_MPL]
+  },
+  'id-rrq': {
+    name: 'RRQ Hoshi',
+    page: 'teams/ID/Mobile-legends-bang-bang/MPL/rrq.html',
+    short: 'Rex Regum Qeon (RRQ) berdiri pada 22 Oktober 2013 di Jakarta, awalnya sebagai tim DotA, oleh Andrian “AP” Pauline Husen dan Riki Kawano “Qeon” Suliawan. Tim Mobile Legends-nya hadir sejak 2017 dan kini bernama RRQ Hoshi, dengan 4 gelar juara MPL Indonesia (Season 2, 5, 6, dan 9).',
+    facts: [['Berdiri', '22 Oktober 2013, Jakarta'], ['Pendiri', 'Andrian “AP” Pauline Husen & Riki “Qeon” Suliawan'], ['Juara MPL ID', '4× (S2, 5, 6, 9)'], ['Runner-up MPL ID', '5× (S4, 8, 10, 14, 15)']],
+    timeline: [
+      ['2013', 'RRQ berdiri di Jakarta sebagai tim DotA.'],
+      ['2017', 'Masuk Mobile Legends dengan RRQ.O2, salah satu tim profesional pertama di Indonesia.'],
+      ['2018 · S2', 'Juara MPL ID pertama dengan mengalahkan EVOS Legends di grand final.'],
+      ['2019 · S3–S4', 'Tampil sebagai PSG.RRQ, lalu menjadi RRQ Hoshi sejak Season 4 (runner-up).'],
+      ['2019', 'Runner-up M1 World Championship, hasil terbaik RRQ di M-series.'],
+      ['2020 · S5–S6', 'Juara MPL ID dua musim beruntun.'],
+      ['2022 · S9', 'Juara MPL ID keempat; runner-up lagi di Season 10.'],
+      ['2024–2025', 'Runner-up di Season 14 (kalah 3–4 dari Team Liquid ID) dan Season 15.'],
+      ['2025–2026 · S16–S18', 'Belum lolos playoff pada tiga musim terakhir.']
+    ],
+    notes: ['RRQ dimiliki Midplaza Holding di bawah grup PT Qeon Interactive. Di luar Mobile Legends, RRQ menjuarai VCT Pacific Stage 1 (Valorant, 2025), gelar VCT pertama bagi Indonesia.'],
+    sources: [['Wikipedia: Rex Regum Qeon', 'https://en.wikipedia.org/wiki/Rex_Regum_Qeon'], WIKI_MPL]
+  },
+  'id-tlid': {
+    name: 'Team Liquid ID',
+    page: 'teams/ID/Mobile-legends-bang-bang/MPL/tlid.html',
+    short: 'Team Liquid ID adalah cabang Indonesia dari organisasi Team Liquid, yang masuk Mobile Legends dengan mengakuisisi AURA Esports. Di Season 14 (2024) mereka menjuarai MPL Indonesia dengan mengalahkan RRQ Hoshi 4–3 di grand final dan lolos ke M6 World Championship.',
+    facts: [['Berasal dari', 'AURA Esports (AURA Fire)'], ['Nama sekarang', 'Team Liquid ID'], ['Juara MPL ID', 'Season 14 (2024)'], ['M-series', 'Lolos M6 World Championship']],
+    timeline: [
+      ['2019 · S3–S12', 'Berkompetisi di MPL ID sebagai AURA Fire.'],
+      ['2024', 'Team Liquid mengakuisisi AURA Esports dan ECHO; cabang Indonesia menjadi Liquid AURA lalu Team Liquid ID, dengan lineup lama dipertahankan di MPL ID Season 13 (peringkat 5–6).'],
+      ['2024 · S14', 'Awal musim buruk (dua kali kalah 0–2 di pekan pertama), lalu tiga pemain akademi dipromosikan dan tim bangkit: finis seed kedua dengan rekor 12–4.'],
+      ['2024 · S14 playoff', 'Menang 3–2 atas Bigetron Alpha, kalah dari RRQ di upper final, menyapu Bigetron Alpha 3–0 di lower final.'],
+      ['2024 · S14 final', 'Mengalahkan RRQ Hoshi 4–3 dalam seri tujuh game dan menjadi juara MPL ID.'],
+      ['2024', 'Lolos ke M6 World Championship (Swiss Stage).']
+    ],
+    notes: [],
+    sources: [['GosuGamers: profil Team Liquid ID', 'https://gosugamers.net/mobile-legends/features/73757-m6-world-championship-team-profile-team-liquid-id-the-cavalry-of-new-blood'], WIKI_MPL]
+  },
+  'ph-onicph': {
+    name: 'ONIC Esports',
+    page: 'teams/PH/Mobile-legends-bang-bang/MPL/onicph.html',
+    short: 'ONIC Esports didirikan pada 26 Juli 2018 di Jakarta oleh Justin Widjaja dan berjulukan “King of Sky”. Sejak debut di MPL ID Season 2, ONIC menjadi tim tersukses liga dengan 8 gelar juara MPL Indonesia.',
+    facts: [['Berdiri', '26 Juli 2018, Jakarta'], ['Pendiri', 'Justin Widjaja'], ['Juara MPL PH', '1× (S14)'], ['Identitas', 'Kuning-hitam, maskot landak']],
+    timeline: [
+      ['2018', 'ONIC berdiri dan divisi MLBB-nya bergabung ke MPL Indonesia pada Season 2.'],
+      ['2019 · S3', 'Juara MPL ID pertama; juga juara MSC 2019.'],
+      ['2021 · S8', 'Juara MPL ID; menjuarai MPL Invitational 2021.'],
+      ['2022 · S10', 'Juara MPL ID; menjuarai MPL Invitational 2022.'],
+      ['2023 · S11–S12', 'Juara MPL ID dua musim beruntun dan menjuarai MSC 2023.'],
+      ['2023', 'Runner-up M5 World Championship.'],
+      ['2024 · S13', 'Juara MPL ID sebagai Fnatic ONIC (kemitraan Mei 2024 – Januari 2025).'],
+      ['2025 · S15–S16', 'Kembali memakai nama ONIC dan juara dua musim beruntun.'],
+      ['2026 · S17', 'Mencapai final, tetapi menjadi runner-up setelah kalah dari Bigetron by Vitality.']
+    ],
+    notes: ['Basis penggemar ONIC dikenal sebagai SONIC Republic. Pada Maret 2025, ONIC termasuk tiga organisasi Indonesia yang terpilih dalam Club Partner Program Esports World Cup Foundation.'],
+    sources: [['Wikipedia: ONIC Esports', 'https://en.wikipedia.org/wiki/Onic_Esports'], WIKI_MPL]
+  }
+};
