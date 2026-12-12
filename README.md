@@ -95,7 +95,7 @@ Proyek ini dikembangkan menggunakan:
 .
 ├── assets/
 │   ├── css/
-│   │   └── Style.css
+│   │   └── style.css
 │   ├── img/
 │   │   ├── ID/
 │   │   │   ├── MDL/
@@ -131,7 +131,7 @@ Proyek ini dikembangkan menggunakan:
 | `teams/` | Menyimpan halaman profil tim berdasarkan negara, game, dan liga. |
 | `assets/img/` | Menyimpan logo tim, logo liga, dan aset gambar. |
 | `assets/js/` | Menyimpan data dan logika JavaScript. |
-| `Style.css` | Mengatur desain dan tampilan utama website. |
+| `style.css` | Mengatur desain dan tampilan utama website. |
 | `teams-data.js` | Menyimpan data tim dan sejarah untuk pop-up. |
 | `team-directory.js` | Mengatur panji, region, dan liga. |
 | `team-popup.js` | Mengatur pop-up sejarah tim. |
